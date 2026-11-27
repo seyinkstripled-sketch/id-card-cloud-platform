@@ -148,9 +148,9 @@ export default function NewCardPage() {
           )}
 
           {/* Form and Live Card Stage Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
             {/* Left Column: Form Fields */}
-            <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-xs space-y-6">
+            <div className="xl:col-span-7 bg-white p-4 sm:p-6 lg:p-8 rounded-3xl border border-slate-200/80 shadow-xs space-y-6">
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* 1. Basic Identifiers */}
                 <div className="space-y-4">
@@ -380,8 +380,8 @@ export default function NewCardPage() {
             </div>
 
             {/* Right Column: Live Card Stage */}
-            <div className="lg:col-span-5 flex flex-col items-center sticky top-24">
-              <div className="p-3 bg-white rounded-3xl border border-slate-200/80 shadow-xl">
+            <div className="xl:col-span-5 flex flex-col items-center w-full max-w-full sticky top-24">
+              <div className="p-2 sm:p-3 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-xl max-w-full overflow-hidden flex flex-col items-center">
                 <IdCardPreview staff={previewStaff} />
               </div>
               <p className="mt-2 text-xs text-slate-500 font-medium">

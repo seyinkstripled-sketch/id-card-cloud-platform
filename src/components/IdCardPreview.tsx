@@ -122,7 +122,7 @@ export default function IdCardPreview({
   const signatureUrl = staff.signatureUrl || '/assets/sample_photos/fth_signature_white.png';
 
   return (
-    <div className="flex flex-col items-center">
+    <div className="flex flex-col items-center w-full max-w-full overflow-hidden">
       {/* View & Side Control Toolbar */}
       <div className="flex items-center gap-2 mb-4 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-xs print:hidden">
         <button
@@ -174,17 +174,20 @@ export default function IdCardPreview({
       </div>
 
       {/* CR80 Card Stage (Aspect ratio 53.98mm x 85.60mm ≈ 336px x 534px) */}
-      <div
-        ref={cardRef}
-        id="cr80-card-render-stage"
-        style={{
-          width: '336px',
-          height: '534px',
-          transform: `scale(${scale})`,
-          transformOrigin: 'top center',
-        }}
-        className="relative bg-white rounded-[16px] shadow-2xl border border-slate-300/80 overflow-hidden select-none print:shadow-none print:border-none print:rounded-none"
-      >
+      {/* Responsive Scaling Wrapper for Small Screens (<= 360px) */}
+      <div className="w-full max-w-full flex justify-center items-center overflow-hidden py-1">
+        <div
+          ref={cardRef}
+          id="cr80-card-render-stage"
+          style={{
+            width: '336px',
+            maxWidth: '100%',
+            height: '534px',
+            transform: `scale(${scale})`,
+            transformOrigin: 'top center',
+          }}
+          className="relative shrink-0 max-[360px]:scale-[0.80] max-[360px]:-my-12 origin-top bg-white rounded-[16px] shadow-2xl border border-slate-300/80 overflow-hidden select-none print:shadow-none print:border-none print:rounded-none"
+        >
         {/* ================= FRONT SIDE ================= */}
         {activeSide === 'front' ? (
           <div className="relative w-full h-full flex flex-col justify-between bg-[#F8FAFC]">
@@ -450,6 +453,7 @@ export default function IdCardPreview({
             </div>
           </div>
         )}
+        </div>
       </div>
 
       {/* Interactive Controls Overlay for Studio Mode */}

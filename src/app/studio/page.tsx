@@ -111,7 +111,7 @@ export default function CardStudioPage() {
           </div>
 
           {/* Studio Workspace */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
             {/* Control Panel (Left 5 Cols) */}
             <div className="lg:col-span-5 space-y-6 print:hidden">
               {/* Profile Picker */}
@@ -231,8 +231,8 @@ export default function CardStudioPage() {
             </div>
 
             {/* Stage Canvas (Right 7 Cols) */}
-            <div className="lg:col-span-7 flex flex-col items-center">
-              <div className="p-4 bg-white rounded-3xl border border-slate-200/80 shadow-2xl flex flex-col items-center">
+            <div className="xl:col-span-7 flex flex-col items-center w-full max-w-full">
+              <div className="p-2 sm:p-4 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-2xl flex flex-col items-center max-w-full overflow-hidden">
                 <IdCardPreview
                   staff={selectedStaff}
                   interactive={interactiveMode}
